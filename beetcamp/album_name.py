@@ -138,10 +138,9 @@ class AlbumName:
             album += f", {series}"
         else:
             # move from the beginning to the end of the album
-            album, moved = re.subn(rf"^({series})\W+(.+)", r"\2, \1", album)
-            if not moved:
-                # otherwise, ensure that it is delimited by a comma
-                album = re.sub(rf"(?<=\w)( {series}(?!\)))", r",\1", album)
+            # (a series already at the end keeps the title's own delimiter: Bandcamp's
+            # "Album Volume 1" stays as it is, without a comma)
+            album = re.sub(rf"^({series})\W+(.+)", r"\2, \1", album)
 
         return self.SERIES_FMT.sub(self.format_series, album)
 

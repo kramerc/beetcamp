@@ -179,6 +179,8 @@ def test_parse_catalognum_from_track_name(
         ("Track *digital-only", True, "Track"),
         ("DIGITAL 2. Track", True, "Track"),
         ("Track (digital)", True, "Track"),
+        ("Track (Unreleased)", False, "Track (Unreleased)"),
+        ("Track (Unreleased Bonus Track)", True, "Track"),
         ("Bonus : Track", True, "Track"),
         ("Bonus Rave Tool", False, "Bonus Rave Tool"),
         ("TROPICOFRIO - DIGITAL DRIVER", False, "TROPICOFRIO - DIGITAL DRIVER"),

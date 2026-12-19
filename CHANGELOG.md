@@ -4,6 +4,14 @@
 
 - Stop the `json_search` module from writing a `response.json` file in the current working directory.
 
+### Changed
+
+- `album`: keep a series at the end of the title as the release writes it. **Album Volume 1**
+  no longer becomes **Album, Volume 1**, so volumes of a series read the same as on Bandcamp and
+  in other metadata sources. A series moved from the start of the title still gets a comma.
+- `title`: keep **(Unreleased)** in track titles, where it marks a track that was never released
+  before. It's still removed as part of a digital-only marker such as **Unreleased Bonus Track**.
+
 ## [0.26.0] 2026-10-27
 
 - Drop support for Python 3.10.

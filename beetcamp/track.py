@@ -16,7 +16,10 @@ if TYPE_CHECKING:
 digiwords = r"""
     # must contain at least one of
     ([ -]?  # delimiter
-        (bandcamp|digi(tal)?|exclusive|bonus²?|bns|unreleased)
+        (bandcamp|digi(tal)?|exclusive|bonus²?|bns
+        # 'Unreleased' alone is part of the title (a track never released before),
+        # only 'Unreleased Bonus Track' and the like mark a digital-only track
+        |unreleased(?=[ -]?(bandcamp|digi|exclusive|bonus|bns)))
     )+
     # and may be followed by
     (\W(tr?ack|only|tune|bootleg))*
